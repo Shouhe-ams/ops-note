@@ -1,4 +1,4 @@
 site: OPS NOTE 备忘录
-version: v1.0.22
+version: v1.0.23
 theme: blue
-change: batch set weekday series to today
+change: live renewal warning one day buffer

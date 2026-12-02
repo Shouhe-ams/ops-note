@@ -1864,7 +1864,7 @@ body{background:var(--paper)}
             <b class="live-stat-date" id="liveCoverage">—</b>
             <em>最远排期</em>
           </div>
-          <div class="live-stat is-warn" id="liveRenewStat" title="计划到期前 2 天开始预警">
+          <div class="live-stat is-warn" id="liveRenewStat" title="只留 1 天缓冲：明天没有排期就提醒续排">
             <span>待续排</span>
             <b id="liveRenewCount">0</b>
             <em>个店铺需要续排</em>
@@ -4030,8 +4030,9 @@ body{background:var(--paper)}
 
   function liveThroughWarn(value) {
     if (!value) return true;
-    // 提前 2 天预警：例如计划排到 11 月 9 日，11 月 7 日就进入待续排。
-    return value <= localKey(addDays(new Date(), 2));
+    // 只留 1 天缓冲：计划只覆盖到今天、明天没有排期时提醒续排。
+    // 例如今天是 2 号、计划到 2 号，3 号没计划，2 号就进入待续排。
+    return value <= localKey();
   }
 
   function renderLive() {
@@ -4059,7 +4060,7 @@ body{background:var(--paper)}
       ? "找到 " + plans.length + " 条匹配的计划"
       : all.length
         ? all.length + " 条计划 · " + shops.size + " 个店铺"
-        : "记录每个店铺的开播时间；计划到期前 2 天会进入待续排。";
+        : "记录每个店铺的开播时间；明天没有排期时会进入待续排。";
 
     const empty = $("#liveEmpty");
     empty.hidden = plans.length > 0;
